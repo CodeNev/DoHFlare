@@ -1,16 +1,28 @@
 # ============================================================
-# DoHFlare - Cloudflare Worker configuration
+# DoHFlare — Cloudflare Worker configuration
 # Repository: https://github.com/CodeNev/DoHFlare
-# Author:     https://github.com/CodeNev
 # ============================================================
-
+#
+# The Worker name below is only a DEFAULT. You can override it
+# at deploy time without editing this file by using either:
+#   • The environment variable  WRANGLER_CI_OVERRIDE_NAME
+#   • The command-line flag     --name
+#
+# Example:
+#   WRANGLER_CI_OVERRIDE_NAME=my-dohflare npx wrangler deploy
+#   npx wrangler deploy --name my-dohflare
+#
 name = "dohflare"
 main = "worker.js"
 compatibility_date = "2026-12-09"
 
-# KV namespace binding for storing admin credentials, settings and stats.
-# When using the "Deploy to Cloudflare Workers" button, Cloudflare will
-# prompt you to create/select this namespace automatically.
+# ------------------------------------------------------------
+# KV namespace for credentials, settings and statistics.
+#
+# The "id" field is INTENTIONALLY OMITTED so that Wrangler
+# automatically provisions the namespace on the first deploy.
+# This requires wrangler >= 4.45.0 (automatic provisioning is
+# enabled by default since that version).
+# ------------------------------------------------------------
 [[kv_namespaces]]
 binding = "DOH_KV"
-id = "REPLACE_WITH_YOUR_KV_ID"
