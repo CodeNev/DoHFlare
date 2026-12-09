@@ -66,11 +66,13 @@ git clone https://github.com/CodeNev/DoHFlare.git
 cd DoHFlare
 ```
 # 2. Install Wrangler (if not already installed)
+```bash
 npm install -g wrangler
-
+```
 # 3. Login to Cloudflare
+```bash
 wrangler login
-
+```
 # 4. Create a KV namespace
 wrangler kv namespace create DOH_KV
 # Copy the returned `id` and paste it into wrangler.toml
@@ -166,7 +168,7 @@ stats — daily and total request counts
 🤝 Contributing
 Contributions are welcome! Please open an issue or a pull request on GitHub.
 
-📄 License
+#📄 License
 MIT © CodeNev
 
 <div align="center">
