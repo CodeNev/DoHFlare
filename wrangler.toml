@@ -1,0 +1,16 @@
+# ============================================================
+# DoHFlare - Cloudflare Worker configuration
+# Repository: https://github.com/CodeNev/DoHFlare
+# Author:     https://github.com/CodeNev
+# ============================================================
+
+name = "dohflare"
+main = "worker.js"
+compatibility_date = "2026-12-09"
+
+# KV namespace binding for storing admin credentials, settings and stats.
+# When using the "Deploy to Cloudflare Workers" button, Cloudflare will
+# prompt you to create/select this namespace automatically.
+[[kv_namespaces]]
+binding = "DOH_KV"
+id = "REPLACE_WITH_YOUR_KV_ID"
